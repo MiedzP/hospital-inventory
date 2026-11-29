@@ -4,6 +4,7 @@ import ItemCatalogue from './components/ItemCatalogue'
 import RequestForm from './components/RequestForm'
 import RequestsList from './components/RequestsList'
 import AdminDashboard from './components/AdminDashboard'
+import AssetManagement from './components/AssetManagement'
 
 function App() {
   const [view, setView] = useState('request')
@@ -89,6 +90,12 @@ function App() {
           >
             Admin Dashboard
           </button>
+          <button
+            className={`tab ${view === 'assets' ? 'active' : ''}`}
+            onClick={() => setView('assets')}
+          >
+            Asset Management
+          </button>
         </nav>
       </header>
 
@@ -105,6 +112,7 @@ function App() {
         {view === 'admin' && (
           <AdminDashboard requests={requests} onUpdated={handleRequestUpdated} />
         )}
+        {view === 'assets' && <AssetManagement />}
       </main>
     </div>
   )
