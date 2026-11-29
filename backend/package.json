@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node server.js"
+    "dev": "node server.js",
+    "seed:assets": "node seed-assets.js",
+    "test": "node --test test/*.test.js"
   },
   "keywords": [],
   "author": "",

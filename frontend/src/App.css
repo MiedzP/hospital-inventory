@@ -1025,3 +1025,21 @@ button:disabled {
   border: none;
   border-top: 2px solid var(--border);
 }
+
+/* Asset Management */
+.eam { padding: 2rem; text-align: left; }
+.eam h2, .eam h3 { color: var(--dark); margin-bottom: 1rem; }
+.eam .stat-label { margin-bottom: 0; }
+.eam-views { margin-bottom: 1.5rem; }
+.eam-views .floor-btn { color: var(--dark); }
+.eam-views .floor-btn.active { color: white; }
+.eam-toolbar { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.eam-toolbar input { flex: 1; min-width: 220px; }
+.eam-toolbar a { color: var(--primary); font-weight: 600; }
+.eam-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1rem; margin-bottom: 1rem; }
+.eam-grid label { margin-bottom: 0; font-size: 0.9rem; }
+.eam-scroll { overflow-x: auto; }
+.eam-history { margin-top: 2rem; }
+.eam-note { margin-bottom: 1rem; }
+.eam-bad { color: var(--danger); font-weight: 700; }
+.error-message { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; border-radius: 4px; padding: 1rem; margin-bottom: 1rem; }

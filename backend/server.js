@@ -3,6 +3,7 @@ const sqlite3 = require('sqlite3').verbose();
 const cors = require('cors');
 const bodyParser = require('body-parser');
 const path = require('path');
+const { createEam } = require('./eam');
 
 const app = express();
 const PORT = 5000;
@@ -72,6 +73,10 @@ db.serialize(() => {
 });
 
 // Routes
+
+// Enterprise asset management (see eam.js)
+const eam = createEam(dbPath);
+app.use('/api', eam.router);
 
 // GET all inventory items
 app.get('/api/items', (req, res) => {

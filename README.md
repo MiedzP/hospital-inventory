@@ -9,6 +9,7 @@ A web application for hospital staff to request inventory items (blankets, suppl
 - **Admin Dashboard**: Supply team can manage and fulfill requests
 - **Priority Levels**: Requests can be marked as Urgent, High, Normal, or Low priority
 - **Real-time Updates**: Dashboard auto-refreshes every 3 seconds
+- **Asset Management**: Equipment register, work orders, maintenance schedule, replacement plan and data quality checks
 
 ## Project Structure
 
@@ -72,6 +73,26 @@ The frontend will run on `http://localhost:5173`
    - See statistics (pending, in progress, fulfilled)
    - Change request status
    - Delete requests if needed
+
+## Asset Management (EAM)
+
+The **Asset Management** tab tracks equipment such as pumps, beds and monitors.
+
+| View | What it does |
+|---|---|
+| Asset Register | Add, search and update assets, with a change history. Exports to CSV for Excel |
+| Work Orders | Repair, preventive and inspection orders. A repair marks the asset Under Repair until all its repairs close |
+| Maintenance Due | Assets overdue or due within 30 days, based on each asset's interval |
+| Replacement Plan | Assets reaching end of life, or rated 1-2 of 5, with a five-year cost estimate |
+| Data Quality | Missing fields, duplicate serial numbers, impossible dates and status conflicts |
+
+```bash
+cd backend
+npm run seed:assets   # optional made-up sample data
+npm test              # asset management tests (Node 22+)
+```
+
+Limits: there is no login, so anyone who can reach the server can edit records, and the "Your name" field is not verified.
 
 ## Database
 
